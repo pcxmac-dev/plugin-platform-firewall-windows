@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.11.2 (2026-12-01)
+
+What it needs of a machine, said for the platform (Monday list item 19, part two; the user, 2026-11-18: a plugin whose
+needs this machine cannot meet is not shown in the list on the left). `NEEDS` (liminal-libs 1.103.0's `needs`, read
+by name and never called): Windows, required ("Windows Defender Firewall is Windows' own", as `not_for_here()` says
+off Windows since 0.7.0); and a desktop, a part ("its changes, through UAC"), said unavailable on its own while the
+rules are read and changed as before. A platform that judges needs leaves it out of its list on a Linux and shades it
+on Connections' Plugins tab. Its base's rows are read through `getattr` alone, and the floor stays at liminal-libs
+1.105.0. Nothing else changes.
+
+- Made as 0.9.1 on 0.9.0 (2026-11-26) and carried onto 0.11.1: its two other parts, the internet for the World tab's
+  GeoIP download and home lookup and Npcap for its capture, are left out, the World Wide Web tab being
+  plugin-platform-worldwideweb's since 0.11.0.
+- Tests: `tests/test_needs.py`: the getattr idiom by ast, its two rows and none of the World tab's, the library's own
+  check of them, and their judgement against the library's recorded machines (met on every Windows, not for any Linux
+  in its own words, its part said alone with the plugin staying).
+
 ## 0.11.1 (2026-11-26)
 
 Read again and the Rules table's two choices are asked only from the page. The user, 2026-11-26: "Yes, closed by

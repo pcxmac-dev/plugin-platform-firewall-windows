@@ -168,6 +168,12 @@ reads, records, keeps or removes anything: the hosts database there is that syst
   hosts** (`LIMINAL_HOSTS_RECORDING`: `shown` or `always`), kept through the platform's login. **Forget…** removes every
   row, asked twice.
 
+## What it needs of a machine
+
+Since 0.11.2 it says so in `NEEDS` (liminal-libs 1.103.0's `needs`): Windows, required, and a desktop for its changes
+(UAC), a part, said unavailable on its own while the rules are read and changed as before. Off Windows its
+`not_for_here()` says why, and a platform that judges needs leaves it out of its list.
+
 ## From the command line
 
 ```

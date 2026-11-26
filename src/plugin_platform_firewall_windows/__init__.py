@@ -142,7 +142,7 @@ from .apis import APIS, DEFENDER_API, NETCONNECTION, NETSECURITY, SOCKETS
 from .network import EXCLUDED, WindowsNetwork
 from liminal_libs.machines.segments import NetworkHost
 
-__version__ = "0.11.1"
+__version__ = "0.11.2"
 DIRECTIONS = {"in": "Inbound", "out": "Outbound"}
 ACTIONS = {"allow": "Allow", "block": "Block"}
 PROTOCOLS = {"tcp": "TCP", "udp": "UDP", "any": "Any"}
@@ -453,6 +453,13 @@ class WindowsFirewallPlugin(Firewall, WindowsNetwork):
                        # the downloads) are plugin-platform-worldwideweb's
                        "move_rules", "new_label", "rename_label", "remove_label", "hosts_recording", "hosts_forget",
                        "refresh", "find_rules", "show_rules")  # 0.11.1: Read again, and the Rules table's choices
+    # What it needs of a machine (0.11.2; liminal_libs.needs, 1.103.0, read by name and never called): Windows; a
+    # desktop for its changes (UAC), a part, said unavailable on its own while the rules are read and changed as
+    # before. Its base's rows, should it ever declare any, are read through getattr alone. The World Wide Web tab's
+    # internet and Npcap are plugin-platform-worldwideweb's since 0.11.0, with the tab.
+    NEEDS = (*getattr(Firewall, "NEEDS", ()),
+             ("kernel", "windows", "required", "Windows Defender Firewall is Windows' own"),
+             ("desktop", "yes", "part", "its changes, through UAC"))
 
     def __init__(self, powershell: PowerShell | None = None, elevated=None, clock=time.time, system: str | None = None,
                  book=None, platform: str = ""):
